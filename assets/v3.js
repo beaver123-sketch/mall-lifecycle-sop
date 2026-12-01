@@ -236,7 +236,7 @@ function analyze(){
    errors.push(...file.issues);
   }
  }
- const today=new Date().toISOString().slice(0,10);
+ const nowDate=new Date(),today=[nowDate.getFullYear(),String(nowDate.getMonth()+1).padStart(2,'0'),String(nowDate.getDate()).padStart(2,'0')].join('-');
  if(r.end>=today)blocks.push('所选月份尚未结束（统计截止'+r.end+'），请在月末结束后生成正式下架名单');
  if(errors.some(x=>x.fatal))blocks.push('订单文件存在关键字段异常');
  if(!records.length)blocks.push(sources.length?'已保存'+sources.length+'份文件，但近90天没有可用订单记录；请核对源文件':'近90天所需月份尚未保存可用订单文件');
