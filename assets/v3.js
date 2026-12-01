@@ -398,7 +398,7 @@ history=[z,...history.filter(x=>x.platform!==platform||(x.month||x.quarter)!==z.
 function drawHistory(){$('v2History').innerHTML=history.filter(x=>x.platform===platform).map(x=>'<tr><td>'+esc(x.month||x.quarter||'—')+'</td><td>'+esc(x.platform)+'</td><td>'+x.eligible+'</td><td>'+x.total+'</td><td>'+esc(x.time.slice(0,16).replace('T',' '))+'</td></tr>').join('')||'<tr><td colspan="5">暂无记录</td></tr>';}
 function updateMonthSelector(){const value=year+'-'+String(month).padStart(2,'0');$('v2Quarter').innerHTML=Array.from({length:12},(_,i)=>{const m=i+1,p=String(m).padStart(2,'0');return '<option value="'+year+'-'+p+'">'+year+'年'+m+'月</option>';}).join('');$('v2Quarter').value=value;}
 async function start(){try{db=await openDb();}catch(e){msg(e.message+'，请启用浏览器网站存储','danger');return;}
-const now=new Date();year=+$('v23Year').value||2026;month=now.getFullYear()===year?now.getMonth()+1:1;platform=$('v2Platform').value;
+const now=new Date();year=+$('v23Year').value||2026;if(year===now.getFullYear()){month=now.getMonth();if(month===0){year--;month=12;}}else month=year<now.getFullYear()?12:1;$('v23Year').value=year;platform=$('v2Platform').value;
 updateMonthSelector();await refresh();showLaunches();renderDelisted();analyze();
 $('v23Months').addEventListener('click',e=>{const x=e.target.closest('[data-month]');if(!x)return;month=+x.dataset.month;updateMonthSelector();drawMonths();showLaunches();analyze();});
 $('v23Year').addEventListener('change',async()=>{const n=+$('v23Year').value;if(!Number.isInteger(n)||n<2020||n>2100){msg('年份范围为2020至2100','danger');return;}year=n;updateMonthSelector();await refresh();showLaunches();analyze();});
